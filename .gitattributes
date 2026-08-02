@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.py text
+*.dart text
+*.md text
+*.yaml text
+*.yml text
+*.json text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

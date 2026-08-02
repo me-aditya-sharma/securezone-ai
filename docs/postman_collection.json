@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "SecureZone AI API",
+    "description": "Full endpoint collection matching docs/API_CONTRACT.md",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "access_token", "value": "" },
+    { "key": "user_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{base_url}}/health" }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/register",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo User\",\n  \"phone\": \"9999999999\",\n  \"pin\": \"1234\",\n  \"device_id\": \"demo-device-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"9999999999\",\n  \"pin\": \"1234\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Location - Update",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/location/update",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"lat\": 30.9010,\n  \"lng\": 75.8573,\n  \"accuracy_m\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "Zones - Get by User",
+      "request": { "method": "GET", "url": "{{base_url}}/api/zones/{{user_id}}" }
+    },
+    {
+      "name": "Transaction - Initiate (trusted scenario)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/transaction/initiate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"recipient\": \"rohan@upi\",\n  \"amount\": 500,\n  \"lat\": 30.9010,\n  \"lng\": 75.8573\n}"
+        }
+      }
+    },
+    {
+      "name": "Transaction - Initiate (high-risk scenario)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/transaction/initiate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"recipient\": \"unknown@upi\",\n  \"amount\": 8000,\n  \"lat\": 28.7041,\n  \"lng\": 77.1025\n}"
+        }
+      }
+    },
+    {
+      "name": "Transaction - Status",
+      "request": { "method": "GET", "url": "{{base_url}}/api/transaction/1/status" }
+    },
+    {
+      "name": "Guardian - Respond",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/guardian/respond",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guardian_request_id\": 1,\n  \"action\": \"approve\"\n}"
+        }
+      }
+    }
+  ]
+}

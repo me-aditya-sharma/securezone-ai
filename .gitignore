@@ -1,0 +1,54 @@
+# ---- Environment ----
+.env
+*.env.local
+!.env.example
+
+# ---- Python / FastAPI ----
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/.venv/
+backend/venv/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/*.egg-info/
+backend/instance/
+backend/.coverage
+backend/htmlcov/
+
+# ---- PostgreSQL local data (if using docker volumes) ----
+pgdata/
+
+# ---- Flutter ----
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+flutter_app/.packages
+flutter_app/build/
+flutter_app/.pub-cache/
+flutter_app/.pub/
+flutter_app/ios/Pods/
+flutter_app/ios/.symlinks/
+flutter_app/ios/Flutter/Flutter.framework
+flutter_app/ios/Flutter/Flutter.podspec
+flutter_app/android/.gradle/
+flutter_app/android/local.properties
+flutter_app/**/generated_plugin_registrant.dart
+
+# ---- Firebase secrets (never commit real keys) ----
+**/google-services.json
+**/GoogleService-Info.plist
+firebase-service-account.json
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.iml
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+logs/
